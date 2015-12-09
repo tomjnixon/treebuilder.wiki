@@ -6,4 +6,4 @@ Clicking 'show on tree' will cause the tree to switch to that sketch.
 
 From the home page, press 'new'; this will take you to the sketch editor, where you can write code to run on the tree.
 
-
+![Edit Page](https://raw.githubusercontent.com/tomjnixon/treebuilder/master/docs/edit_screenshot.png)
