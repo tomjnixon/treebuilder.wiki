@@ -11,3 +11,17 @@ From the home page, press 'new'; this will take you to the sketch editor, where 
 The left pane shows a preview of what this sketch will look like when it's running on the tree; you can drag this to rotate, and use the scroll wheel to zoom in and out.
 
 The right pane contains the code. Try editing something (change the speed variable, for example), and press 'preview' to see what effect it had. If you make a mistake, a list of errors will be shown; an error message starting with something like "/tmp/PD1YaR.cpp:22:11: error..." means the error is on line 22.
+
+When you're done, press 'save' to save it, then 'enable' to put it in the list of sketches being shown on the tree; s aketch can only be enabled if the saved version has no errors.
+
+## The Code
+
+The code is very similar to an arduino sketch; use their [reference](https://www.arduino.cc/en/Reference/HomePage) as a guide.
+
+A sketch consists of at least two functions, 'setup', and 'loop'. 'setup' is called whenever the sketch starts, and 'loop' is called repeatedly until it's time for the next sketch.
+
+The setup function should initialise any global variables to be used by loop.
+
+Loop should read the current time using the [millis](https://www.arduino.cc/en/Reference/Millis) function, and update the color of each of the LEDs by calling the [setPixel](https://github.com/tomjnixon/treebuilder/blob/master/priv/compile/pattern.h#L7-L8) function for each LED. There are [num_leds](https://github.com/tomjnixon/treebuilder/blob/master/priv/compile/leds.h#L13) LEDs to update. To update the tree with the new colors, 'show' must be called.
+
+Sketches are straight C++ code, so unlike arduino fuctions must be defined before they can be used. Most functions are not available to use; math and random functions will be available "soon".
