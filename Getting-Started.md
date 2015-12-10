@@ -24,7 +24,7 @@ A sketch consists of at least two functions, 'setup', and 'loop'. 'setup' is cal
 
 The setup function should initialise any global variables to be used by loop.
 
-Loop should read the current time using the [millis](https://www.arduino.cc/en/Reference/Millis) function, and update the color of each of the LEDs by calling the [setPixel](https://github.com/tomjnixon/treebuilder/blob/master/priv/compile/pattern.h#L7-L8) function for each LED. There are [num_leds](https://github.com/tomjnixon/treebuilder/blob/master/priv/compile/leds.h#L13) LEDs to update. To update the tree with the new colors, 'show' must be called.
+Loop should read the current time using the [millis](https://www.arduino.cc/en/Reference/Millis) function, and update the color of each of the LEDs by calling the [setPixel](https://github.com/tomjnixon/treebuilder/blob/master/priv/compile/pattern.h#L7-L8) function for each LED. There are [num_leds](https://github.com/tomjnixon/treebuilder/blob/master/priv/compile/leds.h#L13) LEDs to update. To update the tree with the new colors, 'show' must be called. See the [API](https://github.com/tomjnixon/treebuilder/wiki/API) page for details.
 
 Sketches are straight C++ code, so unlike arduino fuctions must be defined before they can be used. Most functions are not available to use; math and random functions will be available "soon".
 
