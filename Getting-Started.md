@@ -32,4 +32,4 @@ Sketches are straight C++ code, so unlike arduino fuctions must be defined befor
 
 1. Put your name in a comment at the top of the sketch, and give it descriptive, immaginitive, or at least unique name.
 2. Infinite loops and busy waiting are not allowed; you will crash your web browser, and the tree will burst into flames.
-3. The tree can be seen by a lot of people; if you're going to leave a sketch enabled for a long period of time, it should probably be "gently pulsating" rather than "hardcore disco".
+3. The tree can be seen by a lot of people; if you're going to leave a sketch enabled while you're not looking at it, it should probably be "gently pulsating" rather than "hardcore disco".
