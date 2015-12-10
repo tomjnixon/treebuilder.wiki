@@ -26,10 +26,10 @@ The setup function should initialise any global variables to be used by loop.
 
 Loop should read the current time using the [millis](https://www.arduino.cc/en/Reference/Millis) function, and update the color of each of the LEDs by calling the [setPixel](https://github.com/tomjnixon/treebuilder/blob/master/priv/compile/pattern.h#L7-L8) function for each LED. There are [num_leds](https://github.com/tomjnixon/treebuilder/blob/master/priv/compile/leds.h#L13) LEDs to update. To update the tree with the new colors, 'show' must be called. See the [API](https://github.com/tomjnixon/treebuilder/wiki/API) page for details.
 
-Sketches are straight C++ code, so unlike arduino fuctions must be defined before they can be used. Most functions are not available to use; math and random functions will be available "soon".
+Sketches are straight C++ code, so unlike arduino functions must be defined before they can be used. Most functions are not available to use; math and random functions will be available "soon".
 
 ## The Rules
 
-1. Put your name in a comment at the top of the sketch, and give it descriptive, immaginitive, or at least unique name.
-2. Infinite loops and busy waiting are not allowed; you will crash your web browser, and the tree will burst into flames.
-3. The tree can be seen by a lot of people; if you're going to leave a sketch enabled while you're not looking at it, it should probably be "gently pulsating" rather than "hardcore disco".
+1. The tree can be seen by a lot of people; if you're going to leave a sketch enabled while you're not looking at it, it should probably be "gently pulsating" rather than "hardcore disco".
+2. Put your name in a comment at the top of the sketch, and give it descriptive, imaginative, or at least unique name.
+3. Infinite loops and busy waiting are not allowed; you will crash your web browser, and the tree will burst into flames.
