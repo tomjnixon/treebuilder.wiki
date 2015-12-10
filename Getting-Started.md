@@ -1,3 +1,5 @@
+If you know what this is about and just want to start playing, please read the rules first.
+
 Going to the treebuilder home page will show a list of all the sketches people have written so far. The tree cycles through all the enabled sketches, showing the output of each for 1 minute.
 
 Clicking 'show on tree' will cause the tree to switch to that sketch.
@@ -25,3 +27,9 @@ The setup function should initialise any global variables to be used by loop.
 Loop should read the current time using the [millis](https://www.arduino.cc/en/Reference/Millis) function, and update the color of each of the LEDs by calling the [setPixel](https://github.com/tomjnixon/treebuilder/blob/master/priv/compile/pattern.h#L7-L8) function for each LED. There are [num_leds](https://github.com/tomjnixon/treebuilder/blob/master/priv/compile/leds.h#L13) LEDs to update. To update the tree with the new colors, 'show' must be called.
 
 Sketches are straight C++ code, so unlike arduino fuctions must be defined before they can be used. Most functions are not available to use; math and random functions will be available "soon".
+
+## The Rules
+
+1. Put your name in a comment at the top of the sketch, and give it descriptive, immaginitive, or at least unique name.
+2. Infinite loops and busy waiting are not allowed; you will crash your web browser, and the tree will burst into flames.
+3. Have fun.
