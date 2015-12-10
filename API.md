@@ -6,7 +6,7 @@
 
 - `void setPixel(uint32_t num, uint32_t color)`
 
-  Set pixel `num` to the given 24 bit RGB color; the format of `color` is 0xRRGGBB.
+  Set pixel `num` to the given 24 bit RGB color; the format of `color` is `0xRRGGBB`.
 
 - `void show()`
 
