@@ -1,4 +1,4 @@
-If you know what this is about and just want to start playing, please read the rules first.
+*If you know what this is about and just want to start playing, please read [the rules](https://github.com/tomjnixon/treebuilder/wiki/Getting-Started#the-rules) first!*
 
 Going to the treebuilder home page will show a list of all the sketches people have written so far. The tree cycles through all the enabled sketches, showing the output of each for 1 minute.
 
