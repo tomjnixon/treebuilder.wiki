@@ -44,4 +44,4 @@ More to come.
 
 - `int printf(const char *format, ...)`
 
-  Yep, line in C; this is only enabled in the preview, the messages are printed to the debug console, like `console.log`.
+  Yep, like in C; this is only enabled in the preview, the messages are printed to the debug console, like `console.log`.
