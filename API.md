@@ -45,3 +45,110 @@ More to come.
 - `int printf(const char *format, ...)`
 
   Yep, like in C; this is only enabled in the preview, the messages are printed to the debug console, like `console.log`. Note that messages are only sent to the log when a newline is encountered.
+
+## PubSub
+
+There is a publish/subscribe server, which can be accessed from sketches and
+over a WebSocket interface.
+
+Messages have a topic (an ASCII string), and a payload (arbitrary binary data).
+After subscribing to a topic, any messages published on that topic will be sent
+to the sketch/socket.
+
+### Sketch interface
+
+#### Publishing Messages
+
+- `void publish(const char *topic, size_t payload_len, const char *payload)`
+
+  Publish a message on a given topic. `payload_len` is the number of bytes in the payload.
+
+#### Receiving messages
+
+- `void subscribe(const char *topic)`
+
+  Register a subscription for a given topic.
+
+- `size_t message_available()`
+
+  Get the number of messages in the queue waiting to be read
+
+- `message_t message_read()`
+
+  Read a message from the queue; this must be freed once you've finished with it.
+
+- `void message_free(message_t msg)`
+
+  Free data pointed to by msg.
+
+Received messages have the following structure:
+
+```C++
+struct message_t {
+  char *topic;
+  char *payload;
+  size_t payload_len;
+};
+```
+
+#### Example
+
+An example sketch demonstrating the above API, which receives messages on the
+topic `foo`, and re-publishes the payload on topic `bar`:
+
+```C++
+#include "pattern.h"
+
+void setup() {
+    subscribe("foo");
+}
+
+void loop() {
+    while (message_available()) {
+        message_t message = message_read();
+        publish("bar", message.payload_len, message.payload);
+        message_free(message);
+    }
+}
+```
+
+### WebSocket
+
+A WebSocket interface for the service lives at `ws://tree.tomn.co.uk/ws`. The
+functionality is the same as available in sketches, but encoded in json, with
+base64 strings for binary data.
+
+WebSocket messages use the text type. Messages with an unknown `type` key
+should be ignored.
+
+If an error occurs, the socket will be closed.
+
+#### Publishing Messages
+
+- client -> server `{"type": "publish", "topic": TOPIC, "payload64": PAYLOAD}`
+
+  Publish a message on topic TOPIC (a plain string) with payload PAYLOAD
+  (base64 encoded binary data).
+
+#### Receiving messages
+
+- client -> server `{"type": "subscribe", "topic": TOPIC}`
+
+  Subscribe to TOPIC, which should be a plain string.
+
+- server -> client `{"type":"message","topic":TOPIC,"payload64":PAYLOAD}`
+
+  Notification of a message on topic TOPIC (a plain string) with payload
+  PAYLOAD (base64 encoded binary).
+
+#### Example
+
+With the above sketch example running, the
+[ws](https://github.com/hashrocket/ws) tool can interact with it like this:
+
+```
+£ ws ws://tree.tomn.co.uk/ws
+> {"type": "subscribe", "topic": "bar"}
+> {"type": "publish", "topic": "foo", "payload64": "aGF4"}
+< {"type":"message","topic":"bar","payload64":"aGF4"}
+```
