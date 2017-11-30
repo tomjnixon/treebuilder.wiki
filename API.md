@@ -121,7 +121,7 @@ base64 strings for binary data.
 WebSocket messages use the text type. Messages with an unknown `type` key
 should be ignored.
 
-If an error occurs, the socket will be closed.
+If an error occurs, the socket will be closed; let me know, and I can look at the logs and tell you why that's happening.
 
 #### Publishing Messages
 
