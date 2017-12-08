@@ -27,11 +27,11 @@
 
 ## LED position access
 
-The position in space of each LED can be determined using the data in [leds.h](https://github.com/tomjnixon/treebuilder/blob/master/priv/compile/leds.h).
+The position in space of each LED can be determined using the data in [leds.h](https://github.com/tomjnixon/treebuilder/blob/master/apps/treebuilder/priv/compile/leds.h).
 
-The x position of led `i` can be found using `leds[i].x`, for example. `axis_min` and `axis_max` store the minimum and maximum value in each axis. The `rx`, `ry` and `rz` fields store the angle of each led from the centre of the tree along the relevant axis.
+The x position of led `i` can be found using `leds[i].x`, for example. `axis_min` and `axis_max` store the minimum and maximum value in each axis. The `rx`, `ry` and `rz` fields store the angle of each led from the centre of the tree along the relevant axis, normalised to +-127.
 
-The z axis (probably) points up.
+The z axis points up.
 
 ## Arduino-compatible API
 
