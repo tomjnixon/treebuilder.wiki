@@ -34,4 +34,4 @@ To access math functions, you add `#include <math.h>` to the top of the file. To
 
 1. The tree can be seen by a lot of people; if you're going to leave a sketch enabled while you're not looking at it, it should probably be "gently pulsating" rather than "hardcore disco".
 2. Put your name in a comment at the top of the sketch, and give it descriptive, imaginative, or at least unique name.
-3. Infinite loops and busy waiting are not allowed; you will crash your web browser, and the tree will burst into flames.
+3. Infinite loops and busy waiting are not allowed; it will probably crash your webrowser and will not work properly on the tree.
