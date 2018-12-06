@@ -152,3 +152,15 @@ With the above sketch example running, the
 > {"type": "publish", "topic": "foo", "payload64": "aGF4"}
 < {"type":"message","topic":"bar","payload64":"aGF4"}
 ```
+### Tips
+
+-   The when a sketch is previewed it will interact with the server in the same way as the one running on the tree, and so if you are using bidirectional communication this could be annoying. To get around this, you can use the `JS_MODE` `#define`, which is only defined in the preview:
+    ```c++
+    #ifdef JS_MODE
+    subscribe("foo-preview");
+    #else
+    subscribe("foo");
+    #endif
+    ```
+-   All sketches run on the same server, so pick something descriptive or unique for your topic names. Namespaces are one honking great idea -- let's do more of those! Don't use topics starting with `priv/`, as they may not be allowed in a future version.
+-   Some sketches using pubsub will only look good if another service is running or they are being interacted with. Conversely, 30 seconds might not be enough time if a user is interacting with the tree. `priv_set_timeout(n)` can be called to set the sketch timeout to `n` msec in the future. The only valid use for this function is to handle the two above cases.
