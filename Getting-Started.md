@@ -1,5 +1,7 @@
 **If you know what this is about and just want to start playing, please read [the rules](https://github.com/tomjnixon/treebuilder/wiki/Getting-Started#the-rules) first!**
 
+The tree is programmable; you can use the web interface to write code that controls it.
+
 Going to the treebuilder home page will show a list of all the sketches people have written so far. The tree cycles through all the enabled sketches, showing the output of each for 1 minute.
 
 Clicking 'show on tree' will cause the tree to switch to that sketch.
@@ -34,4 +36,4 @@ To access math functions, you add `#include <math.h>` to the top of the file. To
 
 1. The tree can be seen by a lot of people; if you're going to leave a sketch enabled while you're not looking at it, it should probably be "gently pulsating" rather than "hardcore disco".
 2. Put your name in a comment at the top of the sketch, and give it descriptive, imaginative, or at least unique name.
-3. Infinite loops and busy waiting are not allowed; it will probably crash your webrowser and will not work properly on the tree.
+3. Infinite loops and busy waiting do not work; it will probably crash your web browser and will not work properly on the tree (however this can easily be fixed!).
